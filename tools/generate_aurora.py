@@ -88,8 +88,8 @@ VERIFY_SAMPLE_FRAMES = (0, 12, 24, 36)
 # Palette (deep navy base, teal / cyan curtains, violet accents)
 # ---------------------------------------------------------------------------
 COL_BASE = np.array([3.0, 7.0, 15.0], dtype=np.float32)
-COL_TEAL = np.array([5.0, 58.0, 78.0], dtype=np.float32)
-COL_VIOLET = np.array([58.0, 20.0, 92.0], dtype=np.float32)
+COL_TEAL = np.array([6.0, 64.0, 88.0], dtype=np.float32)
+COL_VIOLET = np.array([74.0, 28.0, 116.0], dtype=np.float32)
 
 
 # ---------------------------------------------------------------------------
@@ -137,7 +137,7 @@ def _normalize01(field: np.ndarray, lo_pct: float = 2.0, hi_pct: float = 98.0) -
     return np.clip((field - lo) / max(hi - lo, 1e-6), 0.0, 1.0)
 
 
-def _curtain(rng: np.random.Generator, h: int, w: int, rows: int, cols: int,
+def _curtain(rng: np.random.Generator, h: int, w: int, cols: int,
              v_top: float, v_bottom: float) -> np.ndarray:
     """Horizontal curtain envelope in [0.55, 1.0], brightest near the top."""
     band = _normalize01(_value_noise(rng, 1, w, 1, cols))[0]   # 1-D envelope across x
@@ -148,7 +148,7 @@ def _curtain(rng: np.random.Generator, h: int, w: int, rows: int, cols: int,
 def _palette(t_teal: np.ndarray, t_violet: np.ndarray, curtain: np.ndarray) -> np.ndarray:
     """Map two noise fields onto the dark teal / cyan / violet palette."""
     a = (t_teal ** 1.6) * curtain
-    b = (t_violet ** 2.0) * (1.0 - 0.45 * curtain)
+    b = (t_violet ** 1.8) * (1.0 - 0.45 * curtain)
     rgb = COL_BASE + COL_TEAL * a[..., None] + COL_VIOLET * b[..., None]
     return np.clip(np.rint(rgb), 0.0, 255.0).astype(np.uint8)
 
@@ -159,15 +159,17 @@ def _palette(t_teal: np.ndarray, t_violet: np.ndarray, curtain: np.ndarray) -> n
 def build_procedural_strip(rng: np.random.Generator) -> np.ndarray:
     """Synthesize the 800x112 touch-strip background (RGB24)."""
     field = (
-        0.60 * _value_noise(rng, STRIP_H, STRIP_W, 3, 12)
-        + 0.28 * _value_noise(rng, STRIP_H, STRIP_W, 5, 24)
+        0.56 * _value_noise(rng, STRIP_H, STRIP_W, 3, 12)
+        + 0.26 * _value_noise(rng, STRIP_H, STRIP_W, 5, 24)
         + 0.12 * _value_noise(rng, STRIP_H, STRIP_W, 8, 44)
+        + 0.06 * _value_noise(rng, STRIP_H, STRIP_W, 12, 72)
     )
     accent = (
-        0.65 * _value_noise(rng, STRIP_H, STRIP_W, 3, 9)
-        + 0.35 * _value_noise(rng, STRIP_H, STRIP_W, 5, 18)
+        0.58 * _value_noise(rng, STRIP_H, STRIP_W, 3, 9)
+        + 0.30 * _value_noise(rng, STRIP_H, STRIP_W, 5, 18)
+        + 0.12 * _value_noise(rng, STRIP_H, STRIP_W, 8, 30)
     )
-    curtain = _curtain(rng, STRIP_H, STRIP_W, 1, 8, v_top=1.00, v_bottom=0.72)
+    curtain = _curtain(rng, STRIP_H, STRIP_W, 8, v_top=1.00, v_bottom=0.72)
     rgb = _palette(_normalize01(field), _normalize01(accent), curtain)
 
     ramp = np.ones(STRIP_H, dtype=np.float32)
@@ -179,15 +181,17 @@ def build_procedural_strip(rng: np.random.Generator) -> np.ndarray:
 def build_procedural_upper(rng: np.random.Generator) -> np.ndarray:
     """Synthesize the 560x224 keypad background (RGB24, 5x2 tiles)."""
     field = (
-        0.60 * _value_noise(rng, UPPER_H, UPPER_W, 3, 8)
-        + 0.28 * _value_noise(rng, UPPER_H, UPPER_W, 6, 17)
+        0.56 * _value_noise(rng, UPPER_H, UPPER_W, 3, 8)
+        + 0.26 * _value_noise(rng, UPPER_H, UPPER_W, 6, 17)
         + 0.12 * _value_noise(rng, UPPER_H, UPPER_W, 10, 32)
+        + 0.06 * _value_noise(rng, UPPER_H, UPPER_W, 14, 48)
     )
     accent = (
-        0.65 * _value_noise(rng, UPPER_H, UPPER_W, 4, 7)
-        + 0.35 * _value_noise(rng, UPPER_H, UPPER_W, 7, 14)
+        0.58 * _value_noise(rng, UPPER_H, UPPER_W, 4, 7)
+        + 0.30 * _value_noise(rng, UPPER_H, UPPER_W, 7, 14)
+        + 0.12 * _value_noise(rng, UPPER_H, UPPER_W, 10, 24)
     )
-    curtain = _curtain(rng, UPPER_H, UPPER_W, 1, 7, v_top=1.00, v_bottom=0.70)
+    curtain = _curtain(rng, UPPER_H, UPPER_W, 7, v_top=1.00, v_bottom=0.70)
     return _palette(_normalize01(field), _normalize01(accent), curtain)
 
 

@@ -226,7 +226,8 @@ If nothing changes:
   file. `FPS` is clamped to 1..15, `UPPER_PER_TICK` to 0..10; both are ignored in
   non-animating modes and `UPPER_PER_TICK` is forced to 0 outside `ANIM_FULL`.
 - If you edited `mode.txt` by hand while the app was running, restart the
-  isolated app — the file is not watched.
+  isolated app — the file is not watched. Pass `-NoRestart` to `switch-mode.ps1`
+  when you want the file written without touching the running instance.
 - If the scripts wrote to a different install directory than the app you are
   running, pass `-InstallDir` explicitly to both.
 - After a switch, the log should show a fresh `[ANIM] thread started mode=…`
@@ -341,6 +342,9 @@ To also delete the mirror and the generated frames:
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\uninstall.ps1 -RemoveFiles
 ```
+
+Add `-Force` to skip the confirmation prompt when stopping the instance, and
+`-SourceDir` if the official app is installed outside the default location.
 
 Verify the vendor tree is intact (file dates should be those of your last official
 update, not today):

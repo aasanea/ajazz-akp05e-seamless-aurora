@@ -11,8 +11,9 @@ personal data, and a build that anyone can reproduce from source.
    `*.exp`, `*.raw`, and generated `aurora/` folders must stay out of every commit.
    `.gitignore` already blocks them; do not force-add them.
 2. **Never commit personal or machine-specific data.** No absolute user paths
-   (`C:\Users\...`), no drive-letter project paths, no IP addresses, no e-mail
-   addresses, no account or plugin names, no `trace.log` captures, no tokens.
+   (a user-folder path under a drive letter), no project paths rooted at a drive
+   letter, no IP addresses, no e-mail addresses, no account or plugin names, no
+   `trace.log` captures, no tokens.
    Use the placeholders the docs already use:
    `<YOUR_INSTALL_DIR>`, `%LOCALAPPDATA%\AJAZZ-Seamless`,
    `%APPDATA%\HotSpot\StreamDock\`.

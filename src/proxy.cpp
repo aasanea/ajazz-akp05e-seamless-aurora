@@ -1,5 +1,5 @@
 // ===========================================================================
-// ajazz-akp05e-seamless-aurora — portable seamless aurora compositor proxy
+// ajazz-akp05e-seamless-aurora - portable seamless aurora compositor proxy
 // for SDLibrary1.dll (Windows x64, MSVC, C++17).
 //
 // MIT License
@@ -1330,7 +1330,7 @@ BOOL WINAPI DllMain(HINSTANCE hinst, DWORD reason, LPVOID) {
         DisableThreadLibraryCalls(hinst);
     } else if (reason == DLL_PROCESS_DETACH) {
         // OS Loader Lock rule: NEVER WaitForSingleObject (or any wait/join)
-        // inside DllMain(PROCESS_DETACH) — only raise the stop flag.
+        // inside DllMain(PROCESS_DETACH) - only raise the stop flag.
         g_stop_anim.store(true, std::memory_order_release);
     }
     return TRUE;

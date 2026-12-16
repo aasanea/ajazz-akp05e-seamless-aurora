@@ -96,10 +96,10 @@ CAP_AFTER = "SEAMLESS AURORA COMPOSITOR \u2014 1 x 800x112 unified, zero gaps, ~
 #    colour A, colour B, gain)
 # Time-harmonics are integers, which is what makes t + 1 identical to t.
 RIBBONS = (
-    (0.150, 1.0, 1, 0.00, 0.60, 0.300, (14, 159, 150), (34, 211, 238), 0.95),
-    (0.175, 1.0, 1, 0.34, 0.44, 0.210, (34, 211, 238), (139, 92, 246), 0.90),
-    (0.200, 1.0, 1, 0.67, 0.52, 0.260, (139, 92, 246), (45, 212, 191), 0.88),
-    (0.110, 2.0, 1, 0.15, 0.50, 0.075, (125, 211, 252), (167, 139, 250), 0.55),
+    (0.120, 1.0, 1, 0.00, 0.64, 0.170, (14, 159, 150), (34, 211, 238), 1.05),
+    (0.150, 1.0, 1, 0.34, 0.40, 0.120, (34, 211, 238), (139, 92, 246), 1.00),
+    (0.190, 1.0, 1, 0.67, 0.54, 0.160, (139, 92, 246), (45, 212, 191), 0.95),
+    (0.090, 2.0, 1, 0.15, 0.48, 0.045, (125, 211, 252), (167, 139, 250), 0.65),
 )
 
 
@@ -223,12 +223,12 @@ def draw_chip(d: ImageDraw.ImageDraw, cx: float, cy: float, label: str, font,
     d.rounded_rectangle(
         (cx - hw, cy - hh, cx + hw, cy + hh),
         radius=hh,
-        fill=(4, 10, 20, 104),
-        outline=(186, 230, 253, 58),
+        fill=(4, 10, 20, 134),
+        outline=(186, 230, 253, 66),
         width=max(1, int(round(D(1.0)))),
     )
-    text_dev(d, (cx, cy - D(0.6)), label, font, (240, 248, 255, 255), anchor="mm",
-             tracking=tracking, shadow=(0.0, D(1.3), (1, 5, 12, 175)))
+    text_dev(d, (cx, cy - D(0.6)), label, font, (243, 249, 255, 255), anchor="mm",
+             tracking=tracking, shadow=(0.0, D(1.5), (1, 5, 12, 200)))
 
 
 def stroke(d: ImageDraw.ImageDraw, cx: float, cy: float, pts, colour, width: float,
@@ -420,10 +420,10 @@ def aurora_strip(width: int, height: int, phase: float, intensity: float = 1.0) 
 
     # Darken the top and bottom edges so the obsidian base still reads as the
     # surface and the band never looks like a coloured slab.
-    edge = np.clip(np.minimum(ys / 0.24, (1.0 - ys) / 0.24), 0.0, 1.0)
-    field *= (0.40 + 0.60 * edge)[..., None]
+    edge = np.clip(np.minimum(ys / 0.28, (1.0 - ys) / 0.28), 0.0, 1.0)
+    field *= (0.26 + 0.74 * edge)[..., None]
     # Filmic shoulder: keeps ribbon cores saturated instead of clipping white.
-    field = 1.0 - np.exp(-field * (1.75 * intensity))
+    field = 1.0 - np.exp(-field * (1.35 * intensity))
     return np.clip(field, 0.0, 1.0).astype(np.float32)
 
 
