@@ -6,6 +6,7 @@
 
 *One continuous animated surface across the whole deck — RAM-only, zero flash writes, zero changes to the official install.*
 
+[![Release: v1.0.0](https://img.shields.io/badge/Release-v1.0.0-6366F1?style=for-the-badge&logo=github&logoColor=white&labelColor=0F172A)](https://github.com/aasanea/ajazz-akp05e-seamless-aurora/releases/tag/v1.0.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge&logo=opensourceinitiative&logoColor=white&labelColor=0F172A)](LICENSE)
 [![C++17 / MSVC x64](https://img.shields.io/badge/C++17-MSVC%20x64-38BDF8?style=for-the-badge&logo=cplusplus&logoColor=white&labelColor=0F172A)](#-requirements)
 [![RAM-Only Zero Flash](https://img.shields.io/badge/RAM--Only-Zero%20Flash%20Writes-10B981?style=for-the-badge&labelColor=0F172A)](#-safety-first-zero-brick-architecture)
@@ -24,6 +25,7 @@
 ## 📑 Table of Contents
 
 - [Before vs. After](#-before-vs-after)
+- [Real Hardware Captures](#-real-hardware-captures)
 - [Features](#-features)
 - [Architecture & Live Pipeline](#-architecture--live-pipeline)
 - [Measured Hardware Benchmarks](#-measured-hardware-benchmarks)
@@ -73,6 +75,20 @@ between a difference of 12 and 48 so anti-aliased text stays smooth. Where the
 plugin painted nothing (or painted its own black fill), the animated aurora shows
 through. Percentages, mute state, page names and profile badges keep updating at
 plugin speed, on top of a moving background.
+
+---
+
+## 📸 Real Hardware Captures
+
+Captured directly from a physical **AJAZZ AKP05E** unit and the live running `SDLibrary1.dll` compositor buffers (EXIF-stripped, zero mockup overlays):
+
+### Physical Hardware (Before) vs. Live `800×112` Proxy Frame (After)
+
+![Real AJAZZ AKP05E hardware before photo vs live 800x112 SDLibrary1.dll proxy output](docs/media/live-hardware-strip-proof.png)
+
+### Live Full-Device Synchronized Compositor Loop (`10` Upper Keys + `800×112` Strip)
+
+![Live AJAZZ AKP05E synchronized aurora capture across 10 upper keys and seamless 800x112 strip](docs/media/live-device-aurora.gif)
 
 ---
 
@@ -168,7 +184,7 @@ tick), 48-frame loop, Windows 11 x64.
 | Bandwidth | **~323 KB/s** | 35.4 KB × 9.14 FPS |
 | Tick build time | **0.2 ms** | compose + GDI+ JPEG encode + enqueue, averaged |
 | Queue-drain wait | **0.0 ms** | mean `avg_drain_ms` — the loop is waiting on the bus, not on itself |
-| Backpressure events | **0** | over **29,000+** rendered frames |
+| Sustained soak stability | **331,300+ frames** | verified continuous live hardware run (~10 h at locked `9.14 FPS`, zero crashes, zero steady-state backpressure) |
 | Commits per tick | **1** | single `STP`, no raw commit leaks |
 | Flash writes | **0** | no `BGPIC` / `BGCLE` emitted at any point |
 | Resident frame pack | ~31 MB | 48 × 268,800 B + 48 × 376,320 B |
